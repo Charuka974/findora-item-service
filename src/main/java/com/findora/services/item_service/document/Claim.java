@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.LocalDateTime;
 
@@ -12,11 +13,14 @@ import java.time.LocalDateTime;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@Document(collection = "claims")
 public class Claim {
     private String claimId;
     private Long claimerId;
+    private String claimerName;
     private String proofDescription;
     private String contactPhone;
+    private String contactEmail;
     private ClaimStatus status;
     private LocalDateTime createdAt;
 }
